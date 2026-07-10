@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/resources/weapon_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+display_name = &"Sandal"
+damage = 10
+attack_speed = 3.0
+swing_arc_degrees = 60.0
+damage_frame = 2

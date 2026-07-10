@@ -1,0 +1,42 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://src/ui/time_stop_overlay.gd" id="1_overlay"]
+[ext_resource type="Shader" path="res://src/effects/time_stop_stylize.gdshader" id="2_stylize_shader"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_stylize"]
+shader = ExtResource("2_stylize_shader")
+shader_parameter/amount = 0.0
+shader_parameter/contrast = 1.6
+shader_parameter/tint = Color(0.9, 0.1, 0.1, 1)
+shader_parameter/vignette_strength = 1.2
+
+[node name="TimeStopOverlay" type="CanvasLayer"]
+layer = 1025
+script = ExtResource("1_overlay")
+
+[node name="SlashLayer" type="Control" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Stylize" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_stylize")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Flash" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 0)

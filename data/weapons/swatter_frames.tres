@@ -1,0 +1,69 @@
+[gd_resource type="SpriteFrames" load_steps=6 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/player/weapons/Swatter/mamon_arm.png" id="1_idle"]
+[ext_resource type="Texture2D" path="res://assets/sprites/player/weapons/Swatter/mamon_swatt_h-01.png" id="2_h01"]
+[ext_resource type="Texture2D" path="res://assets/sprites/player/weapons/Swatter/mamon__swatt_h-02.png" id="3_h02"]
+[ext_resource type="Texture2D" path="res://assets/sprites/player/weapons/Swatter/mamon__swatt_h-03.png" id="4_h03"]
+[ext_resource type="Texture2D" path="res://assets/sprites/player/weapons/Swatter/mamon__swatt_h-04.png" id="5_h04"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_idle")
+}],
+"loop": false,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_h01")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_h02")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_h03")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_h04")
+}],
+"loop": false,
+"name": &"swing_horizontal",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_h01")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_h02")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_h03")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_h04")
+}],
+"loop": false,
+"name": &"swing_overhead",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_h01")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_h02")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_h03")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_h04")
+}],
+"loop": false,
+"name": &"swing_diagonal",
+"speed": 12.0
+}]

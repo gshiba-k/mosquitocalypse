@@ -1,0 +1,23 @@
+[gd_resource type="SpriteFrames" load_steps=3 format=3]
+
+[ext_resource type="Texture2D" uid="uid://cbt0j1ux42i2l" path="res://assets/sprites/enemies/Mosquito/mosquitopng2.png" id="1_idle"]
+[ext_resource type="Texture2D" uid="uid://hcjc4m6ivgi6" path="res://assets/sprites/enemies/Mosquito/mosquitohurt2d.png" id="2_hurt"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_idle")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_hurt")
+}],
+"loop": false,
+"name": &"hurt",
+"speed": 5.0
+}]

@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/components/hitbox_component.gd" id="1_script"]
+
+[node name="HitboxComponent" type="Area3D"]
+monitoring = false
+monitorable = true
+script = ExtResource("1_script")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+disabled = true

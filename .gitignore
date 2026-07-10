@@ -1,0 +1,29 @@
+# Godot
+.godot/
+
+# Claude Code
+.claude/settings.local.json
+.claude/worktrees/
+
+# Exports
+exports/
+
+# Art source (raw, not shipped)
+art-source/
+
+# OS
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# IDE
+.vscode/
+*.swp
+*.swo
+*~
+
+# Temp files
+*.tmp
+
+# Archives
+*.zip

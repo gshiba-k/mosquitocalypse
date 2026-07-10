@@ -1,0 +1,137 @@
+[gd_scene format=3 uid="uid://c0cgihy3csk2v"]
+
+[ext_resource type="Script" uid="uid://dgmo17dtwok4x" path="res://src/player/player.gd" id="1_player_script"]
+[ext_resource type="Script" uid="uid://55ya63cb0nuj" path="res://src/weapons/sandal_weapon.gd" id="2_weapon_script"]
+[ext_resource type="Script" uid="uid://bepjck5us3tfy" path="res://src/ui/reticle.gd" id="3_reticle_script"]
+[ext_resource type="Resource" uid="uid://ddo27a4smrbqv" path="res://data/weapons/swatter.tres" id="4_weapon_data"]
+[ext_resource type="SpriteFrames" path="res://data/weapons/swatter_frames.tres" id="5_sprite_frames"]
+[ext_resource type="PackedScene" path="res://src/components/health_component.tscn" id="6_health_component"]
+[ext_resource type="PackedScene" path="res://src/components/flow_component.tscn" id="7_flow_component"]
+[ext_resource type="Script" path="res://src/player/camera_shaker.gd" id="8_camera_shaker"]
+[ext_resource type="Script" path="res://src/player/damage_flash.gd" id="9_damage_flash"]
+[ext_resource type="Script" path="res://src/systems/time_stop_system.gd" id="10_time_stop_system"]
+[ext_resource type="PackedScene" path="res://src/ui/time_stop_overlay.tscn" id="11_time_stop_overlay"]
+[ext_resource type="PackedScene" path="res://src/ui/hud.tscn" id="12_hud"]
+[ext_resource type="PackedScene" path="res://src/components/hurtbox_component.tscn" id="13_hurtbox"]
+[ext_resource type="Script" path="res://src/player/game_over_overlay.gd" id="14_game_over"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_shape"]
+radius = 0.4
+height = 1.8
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_melee"]
+radius = 3.5
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_hurtbox"]
+radius = 0.5
+height = 1.8
+
+[node name="Player" type="CharacterBody3D" unique_id=2074741205]
+collision_layer = 2
+script = ExtResource("1_player_script")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1721166728]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_shape")
+
+[node name="Head" type="Node3D" parent="." unique_id=1798836134]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+
+[node name="ShakeHolder" type="Node3D" parent="Head"]
+script = ExtResource("8_camera_shaker")
+
+[node name="Camera3D" type="Camera3D" parent="Head/ShakeHolder" unique_id=716916020]
+current = true
+
+[node name="MeleeDetector" type="ShapeCast3D" parent="Head" unique_id=1562607642]
+enabled = false
+shape = SubResource("SphereShape3D_melee")
+target_position = Vector3(0, 0, 0)
+collision_mask = 4
+
+[node name="SandalWeapon" type="CanvasLayer" parent="." unique_id=1510080165]
+layer = 10
+script = ExtResource("2_weapon_script")
+weapon_data = ExtResource("4_weapon_data")
+camera_path = NodePath("../Head/ShakeHolder/Camera3D")
+melee_detector_path = NodePath("../Head/MeleeDetector")
+weapon_scale = 0.8
+
+[node name="WeaponPivot" type="Node2D" parent="SandalWeapon" unique_id=1430408126]
+
+[node name="WeaponSprite" type="AnimatedSprite2D" parent="SandalWeapon/WeaponPivot" unique_id=1760806475]
+sprite_frames = ExtResource("5_sprite_frames")
+animation = &"idle"
+
+[node name="Reticle" type="Node2D" parent="SandalWeapon" unique_id=1348733089]
+script = ExtResource("3_reticle_script")
+
+[node name="HealthComponent" parent="." instance=ExtResource("6_health_component")]
+max_health = 100
+
+[node name="HurtboxComponent" parent="." instance=ExtResource("13_hurtbox")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+collision_layer = 0
+collision_mask = 16
+health_component_path = NodePath("../HealthComponent")
+
+[node name="CollisionShape3D" parent="HurtboxComponent"]
+shape = SubResource("CapsuleShape3D_hurtbox")
+
+[node name="FlowComponent" parent="." instance=ExtResource("7_flow_component")]
+health_component_path = NodePath("../HealthComponent")
+
+[node name="DamageOverlay" type="CanvasLayer" parent="."]
+layer = 20
+
+[node name="DamageFlash" type="ColorRect" parent="DamageOverlay"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.8, 0, 0, 0)
+script = ExtResource("9_damage_flash")
+
+[node name="GameOverOverlay" type="CanvasLayer" parent="."]
+layer = 25
+process_mode = 3
+
+[node name="GameOverContainer" type="CenterContainer" parent="GameOverOverlay"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+visible = false
+mouse_filter = 2
+script = ExtResource("14_game_over")
+
+[node name="VBox" type="VBoxContainer" parent="GameOverOverlay/GameOverContainer"]
+layout_mode = 2
+alignment = 1
+
+[node name="GameOverLabel" type="Label" parent="GameOverOverlay/GameOverContainer/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9, 0.15, 0.15, 1)
+theme_override_font_sizes/font_size = 64
+text = "GAME OVER"
+horizontal_alignment = 1
+
+[node name="RestartLabel" type="Label" parent="GameOverOverlay/GameOverContainer/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8, 0.8, 0.8, 1)
+theme_override_font_sizes/font_size = 24
+text = "Press R to restart"
+horizontal_alignment = 1
+
+[node name="TimeStopSystem" type="Node" parent="."]
+script = ExtResource("10_time_stop_system")
+camera_path = NodePath("../Head/ShakeHolder/Camera3D")
+flow_component_path = NodePath("../FlowComponent")
+
+[node name="TimeStopOverlay" parent="." instance=ExtResource("11_time_stop_overlay")]
+time_stop_system_path = NodePath("../TimeStopSystem")
+
+[node name="HUD" parent="." instance=ExtResource("12_hud")]

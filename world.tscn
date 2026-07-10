@@ -1,0 +1,248 @@
+[gd_scene format=3 uid="uid://bg23h25467gcg"]
+
+[ext_resource type="PackedScene" path="res://src/player/player.tscn" id="1_player"]
+[ext_resource type="PackedScene" path="res://src/enemies/mosquito/mosquito.tscn" id="2_mosquito"]
+[ext_resource type="Script" path="res://src/systems/wave_spawner.gd" id="3_spawner"]
+[ext_resource type="Script" path="res://src/resources/wave_data.gd" id="4_wavedata"]
+[ext_resource type="Script" path="res://src/resources/spawn_entry.gd" id="5_spawnentry"]
+[ext_resource type="PackedScene" path="res://src/enemies/croc_mosquito/croc_mosquito.tscn" id="6_croc"]
+[ext_resource type="PackedScene" path="res://src/enemies/boomer_mosquito/boomer_mosquito.tscn" id="7_boomer"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_mla3v"]
+sky_horizon_color = Color(0.64625, 0.65575, 0.67075, 1)
+ground_horizon_color = Color(0.64625, 0.65575, 0.67075, 1)
+
+[sub_resource type="Sky" id="Sky_2wi2q"]
+sky_material = SubResource("ProceduralSkyMaterial_mla3v")
+
+[sub_resource type="Environment" id="Environment_s0qw7"]
+background_mode = 2
+sky = SubResource("Sky_2wi2q")
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wlvqe"]
+albedo_color = Color(1, 0, 0, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_f3sb7"]
+albedo_color = Color(0.1026, 0.54, 0.18279003, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cga2o"]
+albedo_color = Color(1, 0.964706, 0, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fpgde"]
+albedo_color = Color(0, 0, 0.439216, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kmvdu"]
+albedo_color = Color(0.5229213, 0.5173818, 0.56059927, 1)
+
+[sub_resource type="Resource" id="SE_w1_mosq"]
+script = ExtResource("5_spawnentry")
+enemy_scene = ExtResource("2_mosquito")
+count = 3
+
+[sub_resource type="Resource" id="SE_w2_mosq"]
+script = ExtResource("5_spawnentry")
+enemy_scene = ExtResource("2_mosquito")
+count = 5
+
+[sub_resource type="Resource" id="SE_w3_mosq"]
+script = ExtResource("5_spawnentry")
+enemy_scene = ExtResource("2_mosquito")
+count = 8
+
+[sub_resource type="Resource" id="SE_w4_mosq"]
+script = ExtResource("5_spawnentry")
+enemy_scene = ExtResource("2_mosquito")
+count = 4
+
+[sub_resource type="Resource" id="SE_w4_croc"]
+script = ExtResource("5_spawnentry")
+enemy_scene = ExtResource("6_croc")
+count = 1
+
+[sub_resource type="Resource" id="SE_w5_mosq"]
+script = ExtResource("5_spawnentry")
+enemy_scene = ExtResource("2_mosquito")
+count = 6
+
+[sub_resource type="Resource" id="SE_w5_croc"]
+script = ExtResource("5_spawnentry")
+enemy_scene = ExtResource("6_croc")
+count = 2
+
+[sub_resource type="Resource" id="SE_w6_mosq"]
+script = ExtResource("5_spawnentry")
+enemy_scene = ExtResource("2_mosquito")
+count = 5
+
+[sub_resource type="Resource" id="SE_w6_croc"]
+script = ExtResource("5_spawnentry")
+enemy_scene = ExtResource("6_croc")
+count = 1
+
+[sub_resource type="Resource" id="SE_w6_boom"]
+script = ExtResource("5_spawnentry")
+enemy_scene = ExtResource("7_boomer")
+count = 1
+
+[sub_resource type="Resource" id="SE_w7_mosq"]
+script = ExtResource("5_spawnentry")
+enemy_scene = ExtResource("2_mosquito")
+count = 8
+
+[sub_resource type="Resource" id="SE_w7_croc"]
+script = ExtResource("5_spawnentry")
+enemy_scene = ExtResource("6_croc")
+count = 2
+
+[sub_resource type="Resource" id="SE_w7_boom"]
+script = ExtResource("5_spawnentry")
+enemy_scene = ExtResource("7_boomer")
+count = 1
+
+[sub_resource type="Resource" id="SE_w8_mosq"]
+script = ExtResource("5_spawnentry")
+enemy_scene = ExtResource("2_mosquito")
+count = 10
+
+[sub_resource type="Resource" id="SE_w8_croc"]
+script = ExtResource("5_spawnentry")
+enemy_scene = ExtResource("6_croc")
+count = 3
+
+[sub_resource type="Resource" id="SE_w8_boom"]
+script = ExtResource("5_spawnentry")
+enemy_scene = ExtResource("7_boomer")
+count = 2
+
+[sub_resource type="Resource" id="SE_w9_mosq"]
+script = ExtResource("5_spawnentry")
+enemy_scene = ExtResource("2_mosquito")
+count = 12
+
+[sub_resource type="Resource" id="SE_w9_croc"]
+script = ExtResource("5_spawnentry")
+enemy_scene = ExtResource("6_croc")
+count = 4
+
+[sub_resource type="Resource" id="SE_w9_boom"]
+script = ExtResource("5_spawnentry")
+enemy_scene = ExtResource("7_boomer")
+count = 2
+
+[sub_resource type="Resource" id="SE_w10_mosq"]
+script = ExtResource("5_spawnentry")
+enemy_scene = ExtResource("2_mosquito")
+count = 15
+
+[sub_resource type="Resource" id="SE_w10_croc"]
+script = ExtResource("5_spawnentry")
+enemy_scene = ExtResource("6_croc")
+count = 5
+
+[sub_resource type="Resource" id="SE_w10_boom"]
+script = ExtResource("5_spawnentry")
+enemy_scene = ExtResource("7_boomer")
+count = 3
+
+[sub_resource type="Resource" id="WD_1"]
+script = ExtResource("4_wavedata")
+entries = Array[SpawnEntry]([SubResource("SE_w1_mosq")])
+
+[sub_resource type="Resource" id="WD_2"]
+script = ExtResource("4_wavedata")
+entries = Array[SpawnEntry]([SubResource("SE_w2_mosq")])
+
+[sub_resource type="Resource" id="WD_3"]
+script = ExtResource("4_wavedata")
+entries = Array[SpawnEntry]([SubResource("SE_w3_mosq")])
+
+[sub_resource type="Resource" id="WD_4"]
+script = ExtResource("4_wavedata")
+entries = Array[SpawnEntry]([SubResource("SE_w4_mosq"), SubResource("SE_w4_croc")])
+
+[sub_resource type="Resource" id="WD_5"]
+script = ExtResource("4_wavedata")
+entries = Array[SpawnEntry]([SubResource("SE_w5_mosq"), SubResource("SE_w5_croc")])
+
+[sub_resource type="Resource" id="WD_6"]
+script = ExtResource("4_wavedata")
+entries = Array[SpawnEntry]([SubResource("SE_w6_mosq"), SubResource("SE_w6_croc"), SubResource("SE_w6_boom")])
+
+[sub_resource type="Resource" id="WD_7"]
+script = ExtResource("4_wavedata")
+entries = Array[SpawnEntry]([SubResource("SE_w7_mosq"), SubResource("SE_w7_croc"), SubResource("SE_w7_boom")])
+
+[sub_resource type="Resource" id="WD_8"]
+script = ExtResource("4_wavedata")
+entries = Array[SpawnEntry]([SubResource("SE_w8_mosq"), SubResource("SE_w8_croc"), SubResource("SE_w8_boom")])
+
+[sub_resource type="Resource" id="WD_9"]
+script = ExtResource("4_wavedata")
+entries = Array[SpawnEntry]([SubResource("SE_w9_mosq"), SubResource("SE_w9_croc"), SubResource("SE_w9_boom")])
+
+[sub_resource type="Resource" id="WD_10"]
+script = ExtResource("4_wavedata")
+entries = Array[SpawnEntry]([SubResource("SE_w10_mosq"), SubResource("SE_w10_croc"), SubResource("SE_w10_boom")])
+
+[node name="World" type="Node3D" unique_id=2012633884]
+
+[node name="Player" parent="." unique_id=1726055352 groups=["player"] instance=ExtResource("1_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8897152, 10.531469, -13.54166)
+
+[node name="World" type="Node3D" parent="." unique_id=595672825]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="World" unique_id=1259022503]
+transform = Transform3D(-0.866025, -0.433013, 0.25, 0, 0.5, 0.866025, -0.5, 0.75, -0.433013, 0, 0, 0)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="World" unique_id=218312895]
+environment = SubResource("Environment_s0qw7")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="World" unique_id=1253664810]
+transform = Transform3D(8.53425, 0, 0, 0, 8.53425, 0, 0, 0, 8.53425, -3.96579, 2.04536, -13.8414)
+material_override = SubResource("StandardMaterial3D_wlvqe")
+use_collision = true
+
+[node name="CSGBox3D9" type="CSGBox3D" parent="World" unique_id=1334350575]
+transform = Transform3D(8.53425, 0, 0, 0, 3.0452008, 0, 0, 0, 8.53425, -0.21644783, -0.2814499, 0.16666341)
+material_override = SubResource("StandardMaterial3D_f3sb7")
+use_collision = true
+size = Vector3(6.5195313, 0.2915039, 6.4992676)
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="World" unique_id=1521253186]
+transform = Transform3D(8.53425, 0, 0, 0, 8.53425, 0, 0, 0, 8.53425, 7.36458, 0.0453615, -13.8414)
+material_override = SubResource("StandardMaterial3D_cga2o")
+use_collision = true
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="World" unique_id=148338779]
+transform = Transform3D(8.53425, 0, 0, 0, 8.53425, 0, 0, 0, 8.53425, 10.79348, -1.95464, -2.84141)
+material_override = SubResource("StandardMaterial3D_fpgde")
+use_collision = true
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="World" unique_id=1797066570]
+transform = Transform3D(57.1794, 0, 0, 0, 8.53425, 0, 0, 0, 0.853424, 0.034215, 2.04536, -27.8631)
+material_override = SubResource("StandardMaterial3D_kmvdu")
+use_collision = true
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="World" unique_id=1818363535]
+transform = Transform3D(57.1794, 0, 0, 0, 8.53425, 0, 0, 0, 0.853424, -0.0197439, 2.04537, 28.051)
+material_override = SubResource("StandardMaterial3D_kmvdu")
+use_collision = true
+
+[node name="CSGBox3D7" type="CSGBox3D" parent="World" unique_id=1918006290]
+transform = Transform3D(-2.49939e-06, 0, 0.853424, 0, 8.53425, 0, -57.1794, 0, -3.73044e-08, -27.9498, 2.04536, 0.0669759)
+material_override = SubResource("StandardMaterial3D_kmvdu")
+use_collision = true
+
+[node name="CSGBox3D8" type="CSGBox3D" parent="World" unique_id=1482759247]
+transform = Transform3D(-2.49939e-06, 0, 0.853424, 0, 8.53425, 0, -57.1794, 0, -3.73044e-08, 27.9643, 2.04537, 0.120932)
+material_override = SubResource("StandardMaterial3D_kmvdu")
+use_collision = true
+
+[node name="WaveSpawner" type="Node3D" parent="." unique_id=1900000001]
+script = ExtResource("3_spawner")
+waves = Array[WaveData]([SubResource("WD_1"), SubResource("WD_2"), SubResource("WD_3"), SubResource("WD_4"), SubResource("WD_5"), SubResource("WD_6"), SubResource("WD_7"), SubResource("WD_8"), SubResource("WD_9"), SubResource("WD_10")])
+arena_min = Vector3(-22, 0, -22)
+arena_max = Vector3(22, 0, 22)

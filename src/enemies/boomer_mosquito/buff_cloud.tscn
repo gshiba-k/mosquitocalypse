@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://src/enemies/boomer_mosquito/buff_cloud.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://src/enemies/boomer_mosquito/buff_aura.tscn" id="2_aura"]
+
+[node name="BuffCloud" type="Node3D"]
+script = ExtResource("1_script")
+
+[node name="BuffAura" parent="." instance=ExtResource("2_aura")]
+
+[node name="LifeTimer" type="Timer" parent="."]
+one_shot = true
+
+[node name="Particles" type="GPUParticles3D" parent="."]
+emitting = false
